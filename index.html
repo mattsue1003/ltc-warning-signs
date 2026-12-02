@@ -44,6 +44,21 @@
 .sol .c4 .col .t { font-size: 29px; line-height: 1.7; }
 @media (max-width: 760px) { .sol .c4 .col .ct { font-size: 21px; } .sol .c4 .col .t { font-size: 17px; } }
 .flow5 .acc > li { padding-top: 14px; padding-bottom: 14px; }
+
+/* ---------- roomier columns and hanging-indent lists ---------- */
+.quiz .cols, .sol .cols, .silent .cols, .media .cols { column-gap: 56px; }
+.quiz .cols.c4, .sol .cols.c4, .silent .cols.c4 { column-gap: 44px; }
+.sol .col.bk, .quiz .col.bk { padding-left: 28px; padding-right: 28px; }
+.bl { list-style: none; margin: 18px 0 0; padding: 0; font-size: 27px; line-height: 1.5; counter-reset: bl; }
+.bl li { position: relative; padding-left: 1.05em; margin-top: .55em; }
+.bl li:first-child { margin-top: 0; }
+.bl li::before { content: "・"; position: absolute; left: -.2em; top: 0; }
+.bl.num li { padding-left: 1.5em; counter-increment: bl; }
+.bl.num li::before { content: counter(bl); left: 0; font-family: 'IBM Plex Mono', monospace; font-size: .82em; top: .12em; }
+.sol .c4 .bl { font-size: 26px; }
+.fall .bl { font-size: 28px; }
+.silent .col .t { margin-top: 18px; }
+@media (max-width: 760px) { .bl, .sol .c4 .bl, .fall .bl { font-size: 17px; margin-top: 10px; } }
 </style>
 </head>
 <body>
@@ -350,10 +365,10 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">生命徵象 — 怎麼量</p>
   <h2 class="h">怎麼量才準：量錯，比沒量更危險</h2>
   <div class="cols c4">
-    <div class="col"><p class="lab">血壓</p><svg class="ic u tp" aria-hidden="true"><use href="#i-gauge"/></svg><p class="ct">坐好，休息 5 分鐘</p><p class="t">・手臂與心臟同高<br>・壓脈帶貼皮膚，不隔厚衣服<br>・量的時候不說話<br>・偏高：隔 1 分鐘再量</p></div>
-    <div class="col"><p class="lab">脈搏</p><svg class="ic u tp" aria-hidden="true"><use href="#i-heart"/></svg><p class="ct">數滿一分鐘</p><p class="t">・食指中指壓手腕拇指側<br>・同時感覺規不規則<br>・不規則的人，機器常量不準</p></div>
-    <div class="col"><p class="lab">呼吸</p><svg class="ic u tp" aria-hidden="true"><use href="#i-lungs"/></svg><p class="ct">不要告訴個案</p><p class="t">・量完脈搏手不放開<br>・看胸口起伏，數滿一分鐘<br>・順便看費不費力</p></div>
-    <div class="col"><p class="lab">體溫、血氧</p><svg class="ic u tp" aria-hidden="true"><use href="#i-thermo"/></svg><p class="ct">等數字穩定</p><p class="t">・耳溫：把耳朵往後上方拉直<br>・血氧：手指要溫暖、不動<br>・指甲油、冰冷會讓數字偏低</p></div>
+    <div class="col"><p class="lab">血壓</p><svg class="ic u tp" aria-hidden="true"><use href="#i-gauge"/></svg><p class="ct">坐好，休息 5 分鐘</p><ul class="bl"><li>手臂與心臟同高</li><li>壓脈帶貼皮膚，不隔厚衣服</li><li>量的時候不說話</li><li>偏高：隔 1 分鐘再量</li></ul></div>
+    <div class="col"><p class="lab">脈搏</p><svg class="ic u tp" aria-hidden="true"><use href="#i-heart"/></svg><p class="ct">數滿一分鐘</p><ul class="bl"><li>食指中指壓手腕拇指側</li><li>同時感覺規不規則</li><li>不規則的人，機器常量不準</li></ul></div>
+    <div class="col"><p class="lab">呼吸</p><svg class="ic u tp" aria-hidden="true"><use href="#i-lungs"/></svg><p class="ct">不要告訴個案</p><ul class="bl"><li>量完脈搏手不放開</li><li>看胸口起伏，數滿一分鐘</li><li>順便看費不費力</li></ul></div>
+    <div class="col"><p class="lab">體溫、血氧</p><svg class="ic u tp" aria-hidden="true"><use href="#i-thermo"/></svg><p class="ct">等數字穩定</p><ul class="bl"><li>耳溫：把耳朵往後上方拉直</li><li>血氧：手指要溫暖、不動</li><li>指甲油、冰冷會讓數字偏低</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>每一次都寫下數字和時間。沒有紀錄，就看不出趨勢。</p>
 </section>
@@ -373,9 +388,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">生命徵象 — 兩個迷思</p>
   <h2 class="h">血壓的迷思：長輩可以放寬嗎？高就不能動嗎？</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">迷思 01</p><svg class="ic u tp" aria-hidden="true"><use href="#i-elder"/></svg><p class="ct">「年紀大，高一點沒關係」</p><p class="t">・不對<br>・居家血壓 130/80 以上就是高血壓<br>・65 歲以上，收縮壓目標一樣低於 130<br>・衰弱、易跌倒的長輩，由醫師個別調整</p></div>
-    <div class="col"><p class="lab">迷思 02</p><svg class="ic u tp" aria-hidden="true"><use href="#i-walk"/></svg><p class="ct">「血壓高，就不能運動」</p><p class="t">・不對：規律運動可以降血壓<br>・安靜時 180/110 以上：先不運動，回報<br>・低於這個數字、沒有不舒服：可以散步、做操<br>・胸悶、頭暈、喘：馬上停</p></div>
-    <div class="col bk"><p class="lab">現場做法</p><svg class="ic u tp" aria-hidden="true"><use href="#i-phone"/></svg><p class="ct">量到血壓高，怎麼辦？</p><p class="t">・休息 5 分鐘，再量一次<br>・還是高：回報主管，寫下兩次數字<br>・合併頭痛、胸悶、看不清楚、單側無力：打 119<br>・不自行加藥、減藥、停藥</p></div>
+    <div class="col"><p class="lab">迷思 01</p><svg class="ic u tp" aria-hidden="true"><use href="#i-elder"/></svg><p class="ct">「年紀大，高一點沒關係」</p><ul class="bl"><li>不對</li><li>居家血壓 130/80 以上就是高血壓</li><li>65 歲以上，收縮壓目標一樣低於 130</li><li>衰弱、易跌倒的長輩，由醫師個別調整</li></ul></div>
+    <div class="col"><p class="lab">迷思 02</p><svg class="ic u tp" aria-hidden="true"><use href="#i-walk"/></svg><p class="ct">「血壓高，就不能運動」</p><ul class="bl"><li>不對：規律運動可以降血壓</li><li>安靜時 180/110 以上：先不運動，回報</li><li>低於這個數字、沒有不舒服：可以散步、做操</li><li>胸悶、頭暈、喘：馬上停</li></ul></div>
+    <div class="col bk"><p class="lab">現場做法</p><svg class="ic u tp" aria-hidden="true"><use href="#i-phone"/></svg><p class="ct">量到血壓高，怎麼辦？</p><ul class="bl"><li>休息 5 分鐘，再量一次</li><li>還是高：回報主管，寫下兩次數字</li><li>合併頭痛、胸悶、看不清楚、單側無力：打 119</li><li>不自行加藥、減藥、停藥</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>太低也要注意：收縮壓低於 90，或比平常低很多，都要回報。</p>
 </section>
@@ -540,9 +555,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">Case 01 — 怎麼覺察、怎麼處理</p>
   <h2 class="h">頭部受傷後：先問、再看、不獨處</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">Step 01</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">先問、先看</p><p class="t">・有沒有撞到頭？怎麼受傷的？<br>・頭上有沒有腫包、傷口、瘀青<br>・有沒有吃抗凝血藥（「通血路」的藥）</p></div>
-    <div class="col bk"><p class="lab">Step 02</p><svg class="ic u tp" aria-hidden="true"><use href="#i-head"/></svg><p class="ct">出血的警訊</p><p class="t">・越來越想睡、叫不醒<br>・頭痛越來越厲害、反覆嘔吐<br>・講話不清、單側無力、走路不穩<br>・比平常更混亂或躁動、抽搐</p></div>
-    <div class="col"><p class="lab">Step 03</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">當下處理</p><p class="t">・有任何一項警訊：自己打 119<br>・沒有警訊也要回報，安排就醫<br>・不讓個案獨處、不餵食<br>・記下受傷與發現的時間</p></div>
+    <div class="col"><p class="lab">Step 01</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">先問、先看</p><ul class="bl"><li>有沒有撞到頭？怎麼受傷的？</li><li>頭上有沒有腫包、傷口、瘀青</li><li>有沒有吃抗凝血藥（「通血路」的藥）</li></ul></div>
+    <div class="col bk"><p class="lab">Step 02</p><svg class="ic u tp" aria-hidden="true"><use href="#i-head"/></svg><p class="ct">出血的警訊</p><ul class="bl"><li>越來越想睡、叫不醒</li><li>頭痛越來越厲害、反覆嘔吐</li><li>講話不清、單側無力、走路不穩</li><li>比平常更混亂或躁動、抽搐</li></ul></div>
+    <div class="col"><p class="lab">Step 03</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">當下處理</p><ul class="bl"><li>有任何一項警訊：自己打 119</li><li>沒有警訊也要回報，安排就醫</li><li>不讓個案獨處、不餵食</li><li>記下受傷與發現的時間</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>症狀可能幾小時、甚至幾週後才出現：交接下去，持續觀察。</p>
 </section>
@@ -551,9 +566,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">Case 01 — 疑似受暴</p>
   <h2 class="h">這個傷，會不會是被打的？</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">想到</p><svg class="ic u tp" aria-hidden="true"><use href="#i-eye"/></svg><p class="ct">什麼時候要想到</p><p class="t">・個案說被打、被罵、怕某個人<br>・傷勢和受傷的說法對不上<br>・新舊瘀傷同時存在<br>・家屬不讓你單獨接觸個案</p></div>
-    <div class="col"><p class="lab">當下</p><svg class="ic u tp" aria-hidden="true"><use href="#i-shield"/></svg><p class="ct">我該做的</p><p class="t">・先處理傷勢；有立即危險打 110、119<br>・聽他說，不追問、不質問家屬<br>・不承諾「我不會跟別人說」<br>・記下個案原話、傷的位置與時間</p></div>
-    <div class="col bk"><p class="lab">通報</p><svg class="ic u tp" aria-hidden="true"><use href="#i-phone"/></svg><p class="ct">誰來通報</p><p class="t">・先回報督導，由單位協助通報<br>・聯絡不上、沒有處理：自己打 113<br>・至遲 24 小時內完成<br>・通報人身分依法保密</p></div>
+    <div class="col"><p class="lab">想到</p><svg class="ic u tp" aria-hidden="true"><use href="#i-eye"/></svg><p class="ct">什麼時候要想到</p><ul class="bl"><li>個案說被打、被罵、怕某個人</li><li>傷勢和受傷的說法對不上</li><li>新舊瘀傷同時存在</li><li>家屬不讓你單獨接觸個案</li></ul></div>
+    <div class="col"><p class="lab">當下</p><svg class="ic u tp" aria-hidden="true"><use href="#i-shield"/></svg><p class="ct">我該做的</p><ul class="bl"><li>先處理傷勢；有立即危險打 110、119</li><li>聽他說，不追問、不質問家屬</li><li>不承諾「我不會跟別人說」</li><li>記下個案原話、傷的位置與時間</li></ul></div>
+    <div class="col bk"><p class="lab">通報</p><svg class="ic u tp" aria-hidden="true"><use href="#i-phone"/></svg><p class="ct">誰來通報</p><ul class="bl"><li>先回報督導，由單位協助通報</li><li>聯絡不上、沒有處理：自己打 113</li><li>至遲 24 小時內完成</li><li>通報人身分依法保密</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>119 自己打；保護通報先找督導，但你自己也可以打 113。</p>
 </section>
@@ -586,9 +601,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">Case 02 — 怎麼覺察、怎麼處理</p>
   <h2 class="h">叫不太醒：不用找原因，先求助</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">覺察</p><svg class="ic u tp" aria-hidden="true"><use href="#i-sleepy"/></svg><p class="ct">怎麼看出來</p><p class="t">・叫他的反應比平常差：平常一叫就回應，今天要搖肩膀才睜眼<br>・心跳快、呼吸快<br>・皮膚濕冷、蒼白<br>・發燒，或體溫反而偏低</p></div>
-    <div class="col"><p class="lab">可能是</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">每一種都不能等</p><p class="t">・感染：肺炎、泌尿道感染<br>・低血糖<br>・出血、脫水<br>・中風、藥物影響</p></div>
-    <div class="col bk"><p class="lab">當下</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">當下處理</p><p class="t">・打 119，再回報主管<br>・協助側躺，持續看呼吸<br>・不餵水、不餵藥、不餵糖水<br>・備好藥袋、病史，等救護車</p></div>
+    <div class="col"><p class="lab">覺察</p><svg class="ic u tp" aria-hidden="true"><use href="#i-sleepy"/></svg><p class="ct">怎麼看出來</p><ul class="bl"><li>叫他的反應比平常差：平常一叫就回應，今天要搖肩膀才睜眼</li><li>心跳快、呼吸快</li><li>皮膚濕冷、蒼白</li><li>發燒，或體溫反而偏低</li></ul></div>
+    <div class="col"><p class="lab">可能是</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">每一種都不能等</p><ul class="bl"><li>感染：肺炎、泌尿道感染</li><li>低血糖</li><li>出血、脫水</li><li>中風、藥物影響</li></ul></div>
+    <div class="col bk"><p class="lab">當下</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">當下處理</p><ul class="bl"><li>打 119，再回報主管</li><li>協助側躺，持續看呼吸</li><li>不餵水、不餵藥、不餵糖水</li><li>備好藥袋、病史，等救護車</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>「再觀察」之前，先問自己：他叫得醒嗎？</p>
 </section>
@@ -609,9 +624,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">Case 02 — 延伸情境</p>
   <h2 class="h">意識清楚，但心跳特別快？</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">Step 01</p><svg class="ic u tp" aria-hidden="true"><use href="#i-stopwatch"/></svg><p class="ct">先確認</p><p class="t">・坐下休息 5 分鐘，再量一次<br>・摸脈搏數滿一分鐘：規不規則？<br>・跟他平常的數字比<br>・量體溫、呼吸、血氧</p></div>
-    <div class="col bk"><p class="lab">Step 02</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">有這些：直接 119</p><p class="t">・胸痛、胸悶<br>・喘、呼吸費力<br>・冒冷汗、臉色蒼白<br>・頭暈、快昏倒，或開始叫不太醒<br>・休息後仍持續 130 以上</p></div>
-    <div class="col"><p class="lab">Step 03</p><svg class="ic u tp" aria-hidden="true"><use href="#i-phone"/></svg><p class="ct">都沒有：立即回報主管</p><p class="t">・休息後仍超過 100 就要回報<br>・講數字：「平常 76，現在 118」<br>・問清楚觀察的三個條件<br>・每 15 分鐘再量，不離開<br>・請主管或家屬安排當天就醫</p></div>
+    <div class="col"><p class="lab">Step 01</p><svg class="ic u tp" aria-hidden="true"><use href="#i-stopwatch"/></svg><p class="ct">先確認</p><ul class="bl"><li>坐下休息 5 分鐘，再量一次</li><li>摸脈搏數滿一分鐘：規不規則？</li><li>跟他平常的數字比</li><li>量體溫、呼吸、血氧</li></ul></div>
+    <div class="col bk"><p class="lab">Step 02</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">有這些：直接 119</p><ul class="bl"><li>胸痛、胸悶</li><li>喘、呼吸費力</li><li>冒冷汗、臉色蒼白</li><li>頭暈、快昏倒，或開始叫不太醒</li><li>休息後仍持續 130 以上</li></ul></div>
+    <div class="col"><p class="lab">Step 03</p><svg class="ic u tp" aria-hidden="true"><use href="#i-phone"/></svg><p class="ct">都沒有：立即回報主管</p><ul class="bl"><li>休息後仍超過 100 就要回報</li><li>講數字：「平常 76，現在 118」</li><li>問清楚觀察的三個條件</li><li>每 15 分鐘再量，不離開</li><li>請主管或家屬安排當天就醫</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>心跳快，常是發燒、感染、脫水或出血的第一個訊號。</p>
 </section>
@@ -644,9 +659,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">Case 03 — 怎麼覺察、怎麼處理</p>
   <h2 class="h">怎麼看出是發作，不是在玩？</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">覺察</p><svg class="ic u tp" aria-hidden="true"><use href="#i-eye"/></svg><p class="ct">不一定會倒地抽搐</p><p class="t">・臉或單側手腳一下一下抽動<br>・嘴巴咀嚼、咂嘴、眼神發直<br>・突然停下動作、不回應</p></div>
-    <div class="col bk"><p class="lab">確認</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">兩個小檢查</p><p class="t">・叫名字、輕拍：有沒有反應？<br>・請他停：動作停不停得下來？<br>・沒反應、停不下來：當成發作<br>・馬上看時間，開始計時</p></div>
-    <div class="col"><p class="lab">之後</p><svg class="ic u tp" aria-hidden="true"><use href="#i-note"/></svg><p class="ct">發作結束之後</p><p class="t">・協助側躺，陪到完全清醒<br>・記下時間長短與發作的樣子<br>・回報主管與家屬<br>・第一次發作、超過 5 分鐘、有受傷：119</p></div>
+    <div class="col"><p class="lab">覺察</p><svg class="ic u tp" aria-hidden="true"><use href="#i-eye"/></svg><p class="ct">不一定會倒地抽搐</p><ul class="bl"><li>臉或單側手腳一下一下抽動</li><li>嘴巴咀嚼、咂嘴、眼神發直</li><li>突然停下動作、不回應</li></ul></div>
+    <div class="col bk"><p class="lab">確認</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">兩個小檢查</p><ul class="bl"><li>叫名字、輕拍：有沒有反應？</li><li>請他停：動作停不停得下來？</li><li>沒反應、停不下來：當成發作</li><li>馬上看時間，開始計時</li></ul></div>
+    <div class="col"><p class="lab">之後</p><svg class="ic u tp" aria-hidden="true"><use href="#i-note"/></svg><p class="ct">發作結束之後</p><ul class="bl"><li>協助側躺，陪到完全清醒</li><li>記下時間長短與發作的樣子</li><li>回報主管與家屬</li><li>第一次發作、超過 5 分鐘、有受傷：119</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>看起來怪、叫了沒反應，就先當成發作處理。</p>
 </section>
@@ -876,9 +891,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">Case 01 — 責任與糾紛</p>
   <h2 class="h">我已經回報了，還會有責任嗎？</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">原則</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">回報，不等於結束</p><p class="t">・看的是「有沒有做到該做的」<br>・觀察、具體回報、依指示處理、紀錄<br>・有危急徵兆卻離開，容易有爭議</p></div>
-    <div class="col bk"><p class="lab">做法</p><svg class="ic u tp" aria-hidden="true"><use href="#i-check"/></svg><p class="ct">保護個案，就是保護自己</p><p class="t">・回報講具體：「疑似頭部外傷」<br>・問清楚指示，並複誦一次<br>・危急時自己先打 119，不等同意<br>・離開前確認：誰接手、何時再看</p></div>
-    <div class="col"><p class="lab">紀錄</p><svg class="ic u tp" aria-hidden="true"><use href="#i-note"/></svg><p class="ct">留下看得到的紀錄</p><p class="t">・幾點看到什麼、幾點向誰回報<br>・對方的指示、我做了什麼<br>・用文字訊息回報，留下時間<br>・當天寫完，不事後補寫、不塗改</p></div>
+    <div class="col"><p class="lab">原則</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">回報，不等於結束</p><ul class="bl"><li>看的是「有沒有做到該做的」</li><li>觀察、具體回報、依指示處理、紀錄</li><li>有危急徵兆卻離開，容易有爭議</li></ul></div>
+    <div class="col bk"><p class="lab">做法</p><svg class="ic u tp" aria-hidden="true"><use href="#i-check"/></svg><p class="ct">保護個案，就是保護自己</p><ul class="bl"><li>回報講具體：「疑似頭部外傷」</li><li>問清楚指示，並複誦一次</li><li>危急時自己先打 119，不等同意</li><li>離開前確認：誰接手、何時再看</li></ul></div>
+    <div class="col"><p class="lab">紀錄</p><svg class="ic u tp" aria-hidden="true"><use href="#i-note"/></svg><p class="ct">留下看得到的紀錄</p><ul class="bl"><li>幾點看到什麼、幾點向誰回報</li><li>對方的指示、我做了什麼</li><li>用文字訊息回報，留下時間</li><li>當天寫完，不事後補寫、不塗改</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>個別事件的責任依事實與法規認定；請依單位規定，必要時諮詢法律專業。</p>
 </section>
@@ -887,8 +902,8 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">處理 — 跌倒情境</p>
   <h2 class="h">跌倒了：先急救、先 119，還是先通報？</h2>
   <div class="cols c2">
-    <div class="col bk"><p class="lab">情境 A — 躺在地上、叫不醒</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">先 119，再照指導急救</p><p class="t">1　確認現場安全，再靠近<br>2　叫名字、拍肩膀，看有沒有呼吸<br>3　馬上打 119，開擴音<br>4　沒呼吸：依派遣員指導做 CPR；有呼吸：不搬動，持續看呼吸<br>5　救護人員接手後，再回報主管與家屬</p></div>
-    <div class="col"><p class="lab">情境 B — 清醒，疑似骨折</p><svg class="ic u tp" aria-hidden="true"><use href="#i-walk"/></svg><p class="ct">先不要扶，再求助</p><p class="t">1　不扶起來、不移動、不拉直<br>2　問哪裡痛、有沒有撞到頭；看變形、腫脹、出血<br>3　明顯變形、不能動、髖部或大腿痛、撞到頭：打 119<br>4　固定不動、保暖；出血直接加壓；不餵食<br>5　回報主管、通知家屬，寫下經過</p></div>
+    <div class="col bk"><p class="lab">情境 A — 躺在地上、叫不醒</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">先 119，再照指導急救</p><ol class="bl num"><li>確認現場安全，再靠近</li><li>叫名字、拍肩膀，看有沒有呼吸</li><li>馬上打 119，開擴音</li><li>沒呼吸：依派遣員指導做 CPR；有呼吸：不搬動，持續看呼吸</li><li>救護人員接手後，再回報主管與家屬</li></ol></div>
+    <div class="col"><p class="lab">情境 B — 清醒，疑似骨折</p><svg class="ic u tp" aria-hidden="true"><use href="#i-walk"/></svg><p class="ct">先不要扶，再求助</p><ol class="bl num"><li>不扶起來、不移動、不拉直</li><li>問哪裡痛、有沒有撞到頭；看變形、腫脹、出血</li><li>明顯變形、不能動、髖部或大腿痛、撞到頭：打 119</li><li>固定不動、保暖；出血直接加壓；不餵食</li><li>回報主管、通知家屬，寫下經過</li></ol></div>
   </div>
   <p class="foot"><b>Note</b>順序：安全 → 119 → 照指導急救 → 通報主管。有兩個人，就同時做。</p>
 </section>
@@ -897,9 +912,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">處理 — 嗆到、噎到</p>
   <h2 class="h">嗆到了：先拍背，再哈姆立克</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">Step 01</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">先分輕重</p><p class="t">・還能咳、能出聲：鼓勵用力咳，先不拍<br>・不能出聲、咳不出來、臉發紫、手抓脖子：嚴重哽塞<br>・請旁人打 119；只有自己就開擴音</p></div>
-    <div class="col bk"><p class="lab">Step 02 — 2025 新版</p><svg class="ic u tp" aria-hidden="true"><use href="#i-arm"/></svg><p class="ct">5 下拍背 ＋ 5 下腹部按壓</p><p class="t">・讓個案身體前傾，一手扶住胸口<br>・掌根用力拍兩肩胛骨中間 5 下<br>・沒出來：肚臍上方向內、向上快速按壓 5 下<br>・兩種交替，直到排出或失去反應</p></div>
-    <div class="col"><p class="lab">Step 03</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">如果失去反應</p><p class="t">・扶他躺下，確認已打 119<br>・開始 CPR<br>・看得到異物才取出，不盲目挖<br>・孕婦或抱不住的人：改壓胸部<br>・排出後也要就醫檢查</p></div>
+    <div class="col"><p class="lab">Step 01</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">先分輕重</p><ul class="bl"><li>還能咳、能出聲：鼓勵用力咳，先不拍</li><li>不能出聲、咳不出來、臉發紫、手抓脖子：嚴重哽塞</li><li>請旁人打 119；只有自己就開擴音</li></ul></div>
+    <div class="col bk"><p class="lab">Step 02 — 2025 新版</p><svg class="ic u tp" aria-hidden="true"><use href="#i-arm"/></svg><p class="ct">5 下拍背 ＋ 5 下腹部按壓</p><ul class="bl"><li>讓個案身體前傾，一手扶住胸口</li><li>掌根用力拍兩肩胛骨中間 5 下</li><li>沒出來：肚臍上方向內、向上快速按壓 5 下</li><li>兩種交替，直到排出或失去反應</li></ul></div>
+    <div class="col"><p class="lab">Step 03</p><svg class="ic u tp" aria-hidden="true"><use href="#i-siren"/></svg><p class="ct">如果失去反應</p><ul class="bl"><li>扶他躺下，確認已打 119</li><li>開始 CPR</li><li>看得到異物才取出，不盲目挖</li><li>孕婦或抱不住的人：改壓胸部</li><li>排出後也要就醫檢查</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>哈姆立克沒有取消，是排在拍背後面（2025 AHA 指引）。</p>
 </section>
@@ -908,9 +923,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">處理 — CPR 與 AED</p>
   <h2 class="h">CPR 怎麼做：三種情況比一比</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">一般民眾</p><svg class="ic u tp" aria-hidden="true"><use href="#i-person"/></svg><p class="ct">叫・叫・壓・電</p><p class="t">・叫：叫名字、拍肩，看有沒有呼吸<br>・叫：打 119、請人拿 AED<br>・壓：胸口中央，每分鐘 100–120 下、深 5–6 公分<br>・只壓不吹，照派遣員指導</p></div>
-    <div class="col bk"><p class="lab">受過訓練的長照人員</p><svg class="ic u tp" aria-hidden="true"><use href="#i-heart"/></svg><p class="ct">30 次按壓 ＋ 2 次吹氣</p><p class="t">・前兩步相同：先叫、再叫<br>・有面罩且願意：壓 30 下、吹 2 口氣<br>・不方便吹氣：持續按壓，不要停<br>・約 2 分鐘換手，直到救護人員接手</p></div>
-    <div class="col"><p class="lab">AED 到場</p><svg class="ic u tp" aria-hidden="true"><use href="#i-heartbolt"/></svg><p class="ct">開・貼・插・電</p><p class="t">・打開電源，照語音指示做<br>・貼片：右鎖骨下、左側腋下<br>・分析和電擊時，大家不要碰個案<br>・電完立刻繼續壓<br>・居家沒有 AED：請人去拿，按壓不中斷</p></div>
+    <div class="col"><p class="lab">一般民眾</p><svg class="ic u tp" aria-hidden="true"><use href="#i-person"/></svg><p class="ct">叫・叫・壓・電</p><ul class="bl"><li>叫：叫名字、拍肩，看有沒有呼吸</li><li>叫：打 119、請人拿 AED</li><li>壓：胸口中央，每分鐘 100–120 下、深 5–6 公分</li><li>只壓不吹，照派遣員指導</li></ul></div>
+    <div class="col bk"><p class="lab">受過訓練的長照人員</p><svg class="ic u tp" aria-hidden="true"><use href="#i-heart"/></svg><p class="ct">30 次按壓 ＋ 2 次吹氣</p><ul class="bl"><li>前兩步相同：先叫、再叫</li><li>有面罩且願意：壓 30 下、吹 2 口氣</li><li>不方便吹氣：持續按壓，不要停</li><li>約 2 分鐘換手，直到救護人員接手</li></ul></div>
+    <div class="col"><p class="lab">AED 到場</p><svg class="ic u tp" aria-hidden="true"><use href="#i-heartbolt"/></svg><p class="ct">開・貼・插・電</p><ul class="bl"><li>打開電源，照語音指示做</li><li>貼片：右鎖骨下、左側腋下</li><li>分析和電擊時，大家不要碰個案</li><li>電完立刻繼續壓</li><li>居家沒有 AED：請人去拿，按壓不中斷</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>不確定怎麼做，就照 119 派遣員的指導：壓下去，比不壓好。</p>
 </section>
@@ -919,9 +934,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   <p class="lab">處理 — 常見疑問</p>
   <h2 class="h">以前先吹氣，為什麼現在先壓胸？</h2>
   <div class="cols c3">
-    <div class="col"><p class="lab">以前 — A・B・C</p><svg class="ic u tp" aria-hidden="true"><use href="#i-lungs"/></svg><p class="ct">先吹氣，再壓胸</p><p class="t">・A 打開呼吸道<br>・B 吹兩口氣<br>・C 壓胸<br>・第一下按壓，常被拖延</p></div>
-    <div class="col bk"><p class="lab">現在 — C・A・B</p><svg class="ic u tp" aria-hidden="true"><use href="#i-heart"/></svg><p class="ct">先壓胸，再吹氣</p><p class="t">・C 先壓 30 下<br>・A 打開呼吸道<br>・B 吹 2 口氣<br>・2010 年起改為這個順序</p></div>
-    <div class="col"><p class="lab">為什麼</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">三個理由</p><p class="t">・剛倒下時血裡還有氧氣，缺的是把血打出去<br>・先壓，不必找面罩、擺姿勢，更快開始<br>・不敢口對口的人，也願意動手<br>・例外：溺水、哽塞、嬰幼兒，吹氣很重要</p></div>
+    <div class="col"><p class="lab">以前 — A・B・C</p><svg class="ic u tp" aria-hidden="true"><use href="#i-lungs"/></svg><p class="ct">先吹氣，再壓胸</p><ul class="bl"><li>A 打開呼吸道</li><li>B 吹兩口氣</li><li>C 壓胸</li><li>第一下按壓，常被拖延</li></ul></div>
+    <div class="col bk"><p class="lab">現在 — C・A・B</p><svg class="ic u tp" aria-hidden="true"><use href="#i-heart"/></svg><p class="ct">先壓胸，再吹氣</p><ul class="bl"><li>C 先壓 30 下</li><li>A 打開呼吸道</li><li>B 吹 2 口氣</li><li>2010 年起改為這個順序</li></ul></div>
+    <div class="col"><p class="lab">為什麼</p><svg class="ic u tp" aria-hidden="true"><use href="#i-question"/></svg><p class="ct">三個理由</p><ul class="bl"><li>剛倒下時血裡還有氧氣，缺的是把血打出去</li><li>先壓，不必找面罩、擺姿勢，更快開始</li><li>不敢口對口的人，也願意動手</li><li>例外：溺水、哽塞、嬰幼兒，吹氣很重要</li></ul></div>
   </div>
   <p class="foot"><b>Note</b>越早開始壓、中斷越少，存活機會越高。</p>
 </section>
